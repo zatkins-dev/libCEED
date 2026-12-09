@@ -33,6 +33,7 @@ runs:
         PACKAGE_NAME: ${{ inputs.package-name }}
         TEMPLATE_PATH: ${{ inputs.template-path }}
         PYPI_BASE_URL: ${{ inputs.pypi-base-url }}
+        OVERRIDE: ${{ inputs.override }}
       run: |
         set -euo pipefail
 
