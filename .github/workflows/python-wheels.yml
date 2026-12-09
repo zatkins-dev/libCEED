@@ -4,6 +4,7 @@ name: Python Wheels
 on:
   push:
   pull_request:
+    types: [opened, synchronize, reopened, labeled]
   # allow for dispatching on old tags (to fix bad uploads)
   workflow_dispatch:
     inputs:
@@ -13,6 +14,11 @@ on:
         type: string
 
 jobs:
+  debug:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo '${{ toJson(github.event.pull_request.labels) }}'
+
   build_wheels:
     name: Build wheels on ${{ matrix.os }}
     if: >-
