@@ -81,4 +81,4 @@ jobs:
           user: __token__
           password: ${{ secrets.PYPI_TOKEN }}
           skip-existing: true
-          # To test: repository_url: https://test.pypi.org/legacy/
+          repository_url: https://test.pypi.org/legacy/
